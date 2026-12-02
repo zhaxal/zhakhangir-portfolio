@@ -1,23 +1,51 @@
 import { NextPage } from "next";
+import { ReactNode } from "react";
 
 import ContactForm from "@/components/ContactForm";
-import LoopVideo from "@/components/LoopVideo";
-import { LANGS, LANG_LABELS, useLanguage } from "@/contexts/language-context";
+import EntryMedia from "@/components/EntryMedia";
 import {
+  LANGS,
+  LANG_LABELS,
+  Lang,
+  useLanguage,
+} from "@/contexts/language-context";
+import {
+  InlineLink,
   contact,
   education,
-  eventSites,
   experience,
   links,
   papers,
   profile,
+  projects,
   sections,
   site,
   skills,
-  thesis,
-  toverlay,
   ui,
 } from "@/data/content";
+
+/** Wraps each phrase from `inlineLinks` that appears in `text` in a link. */
+function withLinks(
+  text: string,
+  inlineLinks: InlineLink[] | undefined,
+  lang: Lang
+): ReactNode {
+  if (!inlineLinks?.length) return text;
+  const escaped = inlineLinks.map((link) =>
+    link.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  );
+  // A capturing group keeps the matched phrases in the split result.
+  return text.split(new RegExp(`(${escaped.join("|")})`)).map((part, i) => {
+    const link = inlineLinks.find((l) => l.text === part);
+    return link ? (
+      <a key={i} href={link.href[lang]}>
+        {part}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
 
 const Home: NextPage = () => {
   const { lang, setLang } = useLanguage();
@@ -66,99 +94,107 @@ const Home: NextPage = () => {
         <section id="experience">
           <h2>{sections.experience[lang]}</h2>
           {experience.map((job) => (
-            <article key={job.id} id={job.id} className="entry">
-              <div className="entry-head">
-                <h3>
-                  {job.href ? <a href={job.href}>{job.company}</a> : job.company}
-                </h3>
-                <span className="muted">{job.dates[lang]}</span>
+            <article
+              key={job.id}
+              id={job.id}
+              className={job.media ? "entry has-media" : "entry"}
+            >
+              <div>
+                <div className="entry-head">
+                  <h3>
+                    {job.href ? (
+                      <a href={job.href}>{job.company}</a>
+                    ) : (
+                      job.company
+                    )}
+                  </h3>
+                  <span className="muted">{job.dates[lang]}</span>
+                </div>
+                <p className="muted">
+                  {job.role[lang]} · {job.location[lang]}
+                </p>
+                <ul>
+                  {job.points.map((point) => (
+                    <li key={point.en}>
+                      {withLinks(point[lang], job.inlineLinks, lang)}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="muted">
-                {job.role[lang]} · {job.location[lang]}
-              </p>
-              <ul>
-                {job.points.map((point) => (
-                  <li key={point.en}>{point[lang]}</li>
-                ))}
-              </ul>
+              {job.media && <EntryMedia media={job.media} />}
             </article>
           ))}
         </section>
 
         <section id="projects">
           <h2>{sections.projects[lang]}</h2>
-
-          <article id={eventSites.id} className="entry">
-            <div className="entry-head">
-              <h3>{eventSites.title[lang]}</h3>
-              <span className="muted">{eventSites.meta[lang]}</span>
-            </div>
-            <p className="muted">{eventSites.note[lang]}</p>
-            <ul className="sites">
-              {eventSites.items.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>
-                    <img
-                      src={item.image}
-                      alt=""
-                      width={160}
-                      height={100}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span>
-                      <span className="site-name">{item.name[lang]}</span>{" "}
-                      <span className="muted">({item.years})</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article id={toverlay.id} className="entry">
-            <div className="entry-head">
-              <h3>{toverlay.title[lang]}</h3>
-              <span className="muted">{toverlay.meta[lang]}</span>
-            </div>
-            <ul>
-              {toverlay.points.map((point) => (
-                <li key={point.en}>{point[lang]}</li>
-              ))}
-            </ul>
-            <p className="entry-link">
-              <a href={toverlay.link.href}>{toverlay.link.label[lang]}</a>
-            </p>
-          </article>
-
-          <article id={thesis.id} className="entry has-media">
-            <div>
-              <h3>{thesis.title[lang]}</h3>
-              <p className="muted">{thesis.meta[lang]}</p>
-              <ul>
-                {thesis.points.map((point) => (
-                  <li key={point.en}>{point[lang]}</li>
-                ))}
-              </ul>
-            </div>
-            <a href={thesis.media.href} className="media">
-              <LoopVideo
-                src={thesis.media.video}
-                poster={thesis.media.poster}
-                width={320}
-                height={312}
-              />
-              <span>{thesis.media.label[lang]}</span>
-            </a>
-          </article>
+          {projects.map((project) => (
+            <article
+              key={project.id}
+              id={project.id}
+              className={project.media ? "entry has-media" : "entry"}
+            >
+              <div>
+                <div className="entry-head">
+                  <h3>{project.title[lang]}</h3>
+                  <span className="muted">{project.dates[lang]}</span>
+                </div>
+                <p className="muted">
+                  {project.contextHref ? (
+                    <a href={project.contextHref}>{project.context[lang]}</a>
+                  ) : (
+                    project.context[lang]
+                  )}
+                </p>
+                <ul>
+                  {project.points.map((point) => (
+                    <li key={point.en}>{point[lang]}</li>
+                  ))}
+                </ul>
+                {project.link && (
+                  <p className="entry-link">
+                    <a href={project.link.href}>{project.link.label[lang]}</a>
+                  </p>
+                )}
+                {project.sites && (
+                  <>
+                    <p className="entry-link">{project.sites.note[lang]}</p>
+                    <ul id={project.sites.id} className="sites">
+                      {project.sites.items.map((item) => (
+                        <li key={item.href}>
+                          <a href={item.href}>
+                            <img
+                              src={item.image}
+                              alt=""
+                              width={160}
+                              height={100}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span>
+                              <span className="site-name">
+                                {item.name[lang]}
+                              </span>{" "}
+                              <span className="muted">({item.years})</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+              {project.media && <EntryMedia media={project.media} />}
+            </article>
+          ))}
         </section>
 
         <section id="papers">
           <h2>{sections.papers[lang]}</h2>
           <ul className="plain">
             {papers.map((paper) => (
-              <li key={paper.href}>
-                <a href={paper.href}>{paper.title}</a>
+              <li key={paper.title}>
+                <a href={paper.href[lang]}>{paper.title}</a>
                 <br />
                 <span className="muted">
                   {paper.venue[lang]} · {paper.year}
@@ -174,7 +210,7 @@ const Home: NextPage = () => {
             {skills.map((group) => (
               <div key={group.label.en}>
                 <dt>{group.label[lang]}</dt>
-                <dd>{group.items}</dd>
+                <dd>{group.items[lang]}</dd>
               </div>
             ))}
           </dl>
@@ -185,7 +221,13 @@ const Home: NextPage = () => {
           {education.map((school) => (
             <article key={school.name.en} className="entry">
               <div className="entry-head">
-                <h3>{school.name[lang]}</h3>
+                <h3>
+                  {school.href ? (
+                    <a href={school.href[lang]}>{school.name[lang]}</a>
+                  ) : (
+                    school.name[lang]
+                  )}
+                </h3>
                 <span className="muted">{school.dates[lang]}</span>
               </div>
               <p className="muted">

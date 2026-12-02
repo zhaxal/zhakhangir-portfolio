@@ -23,12 +23,12 @@ export default function App({ Component, pageProps }: AppProps) {
         />
         <meta
           name="description"
-          content="Full-stack engineer in Japan. TypeScript, React/Next.js, Node.js and PostgreSQL. Experience, projects and contact."
+          content="Full-stack engineer in Niigata, Japan. TypeScript, React/Next.js, Node.js/NestJS and PostgreSQL. Experience, projects and contact."
         />
         <meta property="og:title" content="Zhakhangir Anuarbek" />
         <meta
           property="og:description"
-          content="Full-stack engineer in Japan. TypeScript, React/Next.js, Node.js and PostgreSQL. Experience, projects and contact."
+          content="Full-stack engineer in Niigata, Japan. TypeScript, React/Next.js, Node.js/NestJS and PostgreSQL. Experience, projects and contact."
         />
         <meta property="og:url" content="https://portfolio.zhakhangir.site" />
         <meta property="og:type" content="website" />

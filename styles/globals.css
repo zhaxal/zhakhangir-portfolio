@@ -194,6 +194,7 @@ li + li {
 }
 
 .media video,
+.media img,
 .sites img {
   display: block;
   height: auto;
@@ -202,7 +203,8 @@ li + li {
   background: var(--rule);
 }
 
-.media video {
+.media video,
+.media img {
   width: 100%;
 }
 

@@ -39,7 +39,7 @@ Redesigned on 17 November 2026 at the owner's request: "simple and boring". The 
 
 ## Principles
 
-- **It should look like a CV.** Name, links, profile, Experience, Projects, Papers, Skills, Education, Contact, in that order. No hero, no cards, no decorative images.
+- **It should look like a CV.** Name, links, profile, Experience, Projects & Research, Papers & Presentations, Skills, Education, Contact, in that order. No hero, no cards, no decorative images.
 - **Media stays small and beside the text.** Images and video are evidence, not decoration: thumbnails sit next to the text they belong to, never above it or full width. The only motion is the thesis demo loop, which loads when scrolled near and stays still under reduced motion.
 - **Browser defaults where possible.** System font stack, underlined links in a standard blue, native form controls with a thin border. No web fonts, no icon set.
 - **One stylesheet.** Everything is in `styles/globals.css`, styled mostly by element. The only tokens are the six colors above; dark mode swaps them under `prefers-color-scheme: dark`.
@@ -50,7 +50,7 @@ Redesigned on 17 November 2026 at the owner's request: "simple and boring". The 
 - Section headings (`h2`) have a 1px rule under them.
 - Each entry has a head row (name left, dates right, wrapping on narrow screens), a muted meta line (role · location), then a bullet list.
 - Skills are a two-column definition list that stacks below `30rem`.
-- Event sites: a list of rows, each a `5.5rem` 8:5 thumbnail (1px rule border) then the linked name and grey years; two columns from `36rem` up.
+- Event sites (inside the Moscow sports entry, under its bullets): a list of rows, each a `5.5rem` 8:5 thumbnail (1px rule border) then the linked name and grey years; two columns from `36rem` up.
 - An entry with media (`.has-media`) is a two-column grid, text then a `10rem` media column with a small linked caption under it; below `36rem` the media drops under the text.
 - Papers are a bullet-free list: linked title, then a grey venue · year line.
 
